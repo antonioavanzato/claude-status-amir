@@ -161,7 +161,7 @@ if (els.btn) {
         if (error) throw error;
         state[ME] = { ...state[ME], active: true, since };
         notifyOther(`${NAMES[ME]} сел за Claude`);
-      } else {
+   } else {
         const endedAt = new Date().toISOString();
         const startedAt = mine.since || endedAt;
         const { error: e1 } = await sb
@@ -170,6 +170,8 @@ if (els.btn) {
         if (e1) throw e1;
         const { error: e2 } = await sb.from("presence").update({ active: false }).eq("id", ME);
         if (e2) throw e2;
+        const mins = Math.max(1, Math.round((new Date(endedAt) - new Date(startedAt)) / 60000));
+        notifyOther(`${NAMES[ME]} закончил · ${mins} мин`);
       }
     } catch (e) {
       console.error(e);
