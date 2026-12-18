@@ -185,6 +185,7 @@ if (els.btn) {
 // ---------- push через ntfy.sh (без бэкенда) ----------
 
 async function notifyOther(text) {
+  return; // с 18.12.2026 пуш шлёт Supabase (триггер claude_status_push)
   if (!NTFY_TOPIC || NTFY_TOPIC.includes("ВСТАВЬ_СЮДА")) return;
   try {
     await fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}`, {
